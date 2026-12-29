@@ -1,0 +1,229 @@
+/* ============================================
+   RESPONSIVE & MEDIA QUERIES
+   ============================================ */
+
+/* Accessibility: users preferring less motion */
+@media (prefers-reduced-motion: reduce) {
+    .video-bg {
+        display: none;
+    }
+
+    .mobile-bg {
+        display: block;
+    }
+}
+
+/* Small Phone Screens */
+@media (max-width: 480px) {
+    .hero-phone {
+        font-size: 1rem !important;
+        padding: 10px 20px !important;
+        gap: 8px;
+    }
+
+        .hero-phone i {
+            font-size: 0.9rem !important;
+        }
+
+    .cta-phone {
+        font-size: 0.95rem !important;
+        padding: 10px 20px !important;
+        gap: 8px;
+    }
+
+        .cta-phone i {
+            font-size: 0.85rem !important;
+        }
+}
+
+/* Extra Small Mobile (< 320px) */
+@media (max-width: 320px) {
+    .hero-phone {
+        font-size: 0.9rem !important;
+        padding: 8px 15px !important;
+        gap: 6px;
+    }
+
+        .hero-phone i {
+            font-size: 0.8rem !important;
+        }
+
+    .cta-phone {
+        font-size: 0.85rem !important;
+        padding: 8px 15px !important;
+        gap: 6px;
+    }
+
+        .cta-phone i {
+            font-size: 0.75rem !important;
+        }
+}
+
+/* Responsive Steps */
+@media (max-width: 576px) {
+    .steps-section {
+        padding: 25px 15px;
+    }
+
+    .steps-title {
+        font-size: 1.6rem;
+    }
+
+    .step-item {
+        flex-direction: column !important;
+        align-items: center;
+        text-align: center;
+    }
+
+    .step-number {
+        margin-bottom: 15px;
+    }
+
+    .step-description {
+        text-align: center;
+    }
+
+    [dir="rtl"] .step-item {
+        flex-direction: column !important;
+    }
+}
+
+/* Tablet and Mobile Responsive Design */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem;
+    }
+
+    .hero-ctas {
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .hero-phone {
+        font-size: 1.2rem !important;
+        padding: 12px 25px !important;
+        width: 100%;
+        max-width: 280px;
+        justify-content: center;
+    }
+
+        .hero-phone i {
+            font-size: 1rem !important;
+        }
+
+    .content-section {
+        padding: 30px 20px;
+        margin: 20px;
+    }
+
+    .services-title {
+        font-size: 2rem;
+    }
+
+    .cta-title {
+        font-size: 2rem;
+    }
+
+    .cta-buttons {
+        flex-direction: column;
+        gap: 15px;
+        margin-top: 20px;
+    }
+
+    .cta-phone {
+        font-size: 1.1rem !important;
+        padding: 12px 25px !important;
+        width: 100%;
+        max-width: 280px;
+        justify-content: center;
+    }
+
+        .cta-phone i {
+            font-size: 0.9rem !important;
+        }
+
+    .article-title {
+        font-size: 2rem;
+    }
+
+    .article-item h3 {
+        font-size: 1.3rem;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .hero__unmute-button {
+        top: 15px;
+        right: 15px;
+    }
+
+    .unmute-btn {
+        width: 50px;
+        height: 50px;
+    }
+
+    .hero__content {
+        padding: 2rem 1rem;
+    }
+}
+
+/* Desktop and Large Screens */
+@media (min-width: 1024px) {
+    .hero-phone {
+        font-size: 1.8rem;
+        padding: 18px 45px;
+        gap: 12px;
+    }
+
+        .hero-phone i {
+            font-size: 1.3rem;
+        }
+
+    .cta-phone {
+        font-size: 1.8rem;
+        padding: 18px 45px;
+        gap: 12px;
+    }
+
+        .cta-phone i {
+            font-size: 1.3rem;
+        }
+}
+
+/* Large Desktop Screens */
+@media (min-width: 1440px) {
+    .hero-phone {
+        font-size: 2rem;
+        padding: 22px 55px;
+    }
+
+    .cta-phone {
+        font-size: 2rem;
+        padding: 22px 55px;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .hero-phone,
+    .cta-phone {
+        box-shadow: none;
+        border: 1px solid var(--palette-black);
+        color: var(--palette-black) !important;
+        background: var(--palette-page-background) !important;
+    }
+}
+
+/* ============================================
+   END RESPONSIVE & MEDIA QUERIES
+   ============================================ */
+
+

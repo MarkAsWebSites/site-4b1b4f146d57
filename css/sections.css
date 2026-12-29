@@ -1,0 +1,758 @@
+/* ============================================
+   SECTION STYLES (Hero, Services, Content, CTA, Footer)
+   ============================================ */
+
+/* Hero Section */
+.hero-section {
+    background: var(--hero-background);
+    color: var(--hero-text);
+    padding: 100px 0;
+    text-align: center;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    border-radius: 30px;
+    margin: 20px;
+}
+
+.service-icon svg {
+    width: 1em;
+    height: 1em;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--hero-title);
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 6px var(--hero-title-shadow);
+    animation: fadeInUp 1s ease-out;
+}
+
+.hero-subtitle {
+    font-size: 2rem;
+    color: var(--hero-subtitle);
+    margin-bottom: 30px;
+    opacity: 0.9;
+    animation: fadeInUp 1s ease-out 0.2s both;
+    font-weight: bolder
+}
+
+.mobile-bg {
+    display: none;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+.video-bg,
+.mobile-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+}
+
+    .video-bg video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--hero-overlay);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* CTA Buttons Container */
+.hero-ctas {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+/* Base Hero Phone Button */
+.hero-phone {
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.6rem;
+    font-weight: 600;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px var(--hero-button-shadow);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: var(--hero-button-text);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    animation: fadeInUp 1s ease-out both;
+    margin-bottom: 15px;
+}
+
+    /* Primary Phone Button */
+    .hero-phone.primary {
+        background: linear-gradient(45deg, var(--hero-button), var(--hero-button-hover));
+        color: var(--hero-button-text);
+        animation-delay: 0.4s;
+    }
+
+    /* Secondary Phone Button */
+    .hero-phone.secondary {
+        background: linear-gradient(45deg, var(--hero-button), var(--hero-button-hover));
+        border: 2px solid var(--hero-button-border);
+        color: var(--hero-button-text);
+        animation-delay: 0.6s;
+    }
+
+    .hero-phone:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px var(--hero-button-shadow-hover);
+        text-decoration: none;
+        color: var(--hero-button-text);
+    }
+
+    .hero-phone.primary:hover {
+        color: var(--hero-button-text);
+    }
+
+    .hero-phone.secondary:hover {
+        background: linear-gradient(45deg, var(--hero-button), var(--hero-button-hover));
+        border-color: var(--hero-button-hover);
+        color: var(--hero-button-text);
+    }
+
+/* RTL Support */
+[dir="rtl"] .hero-phone {
+    flex-direction: row-reverse;
+}
+
+/* Accessibility - Focus States */
+.hero-phone:focus {
+    outline: 3px solid var(--accessibility-focus);
+    outline-offset: 3px;
+}
+
+/* Services Section */
+.services-section {
+    padding: 80px 0;
+    background: var(--services-background);
+    backdrop-filter: blur(10px);
+}
+
+.services-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--services-title);
+    margin-bottom: 60px;
+}
+
+.service-card {
+    background: var(--services-card-background);
+    border-radius: 20px;
+    padding: 40px 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px var(--services-card-shadow);
+    transition: all 0.4s ease;
+    height: 100%;
+    border: 2px solid var(--services-card-border);
+}
+
+    .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px var(--services-card-shadow-hover);
+        border-color: var(--services-card-border-hover);
+    }
+
+.service-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.service-title {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--services-card-title);
+    margin-bottom: 15px;
+}
+
+.service-description {
+    color: var(--services-card-text);
+    font-size: 1rem;
+}
+
+/* Content Sections */
+.content-section {
+    background: var(--content-background);
+    backdrop-filter: blur(10px);
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px var(--content-shadow);
+    margin: 40px auto;
+    max-width: 900px;
+    position: relative;
+    overflow: hidden;
+    text-align: start;
+}
+
+    .content-section::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        inset-inline-start: 0;
+        width: 5px;
+        height: 100%;
+        background: var(--content-accent);
+    }
+
+    .content-section h3 {
+        color: var(--content-heading);
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 15px;
+    }
+
+    .content-section p {
+        color: var(--content-text);
+        font-size: 1.2rem;
+        line-height: 1.8;
+        text-align: justify;
+        margin-bottom: 0;
+    }
+
+    .content-section.highlight {
+        background: var(--content-highlight-background);
+        color: var(--content-highlight-text);
+    }
+
+        .content-section.highlight h3 {
+            color: var(--content-highlight-text);
+        }
+
+        .content-section.highlight p {
+            color: var(--content-highlight-text);
+        }
+
+        .content-section.highlight::before {
+            background: var(--content-highlight-accent);
+        }
+
+/* Steps Section */
+.steps-section {
+    background: var(--content-background);
+    padding: 40px;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+.steps-title {
+    color: var(--content-steps-title);
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.steps-intro {
+    color: var(--content-steps-intro);
+    font-size: 1.1rem;
+    text-align: center;
+    margin-bottom: 40px;
+    font-style: italic;
+}
+
+.steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.step-item {
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 20px;
+    background: var(--content-step-background);
+    border-radius: 15px;
+    box-shadow: 0 4px 15px var(--content-step-shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+    .step-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px var(--content-step-shadow-hover);
+    }
+
+.step-number {
+    flex-shrink: 0;
+    width: 50px;
+    height: 50px;
+    background: var(--content-step-number-background);
+    color: var(--content-step-number-text);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    box-shadow: 0 4px 10px var(--content-step-number-shadow);
+}
+
+.step-content {
+    flex: 1;
+}
+
+.step-title {
+    color: var(--content-step-title);
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.step-description {
+    color: var(--content-step-text);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    text-align: justify;
+    margin: 0;
+}
+
+/* RTL Support for Steps */
+[dir="rtl"] .step-item {
+    flex-direction: row-reverse;
+}
+
+/* CTA Section */
+.cta-section {
+    text-align: center;
+    padding: 60px 0;
+    background: var(--cta-background);
+    color: var(--cta-text);
+}
+
+.cta-title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: var(--cta-title);
+}
+
+.cta-subtitle {
+    font-size: 1.3rem;
+    color: var(--cta-subtitle);
+    margin-bottom: 40px;
+    opacity: 0.9;
+}
+
+/* CTA Buttons Container */
+.cta-buttons {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+/* Base CTA Phone Button */
+.cta-phone {
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.6rem;
+    font-weight: 600;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px var(--cta-button-shadow);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: var(--cta-button-text);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    background: linear-gradient(45deg, var(--cta-button), var(--cta-button-hover));
+}
+
+    .cta-phone:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px var(--cta-button-shadow-hover);
+        color: var(--cta-button-text);
+        text-decoration: none;
+    }
+
+    /* Primary CTA Phone Button */
+    .cta-phone.primary {
+        background: linear-gradient(45deg, var(--cta-button), var(--cta-button-hover));
+        color: var(--cta-button-text);
+    }
+
+        .cta-phone.primary:hover {
+            color: var(--cta-button-text);
+        }
+
+    /* Secondary CTA Phone Button */
+    .cta-phone.secondary {
+        background: linear-gradient(45deg, var(--cta-button), var(--cta-button-hover));
+        border: 2px solid var(--cta-button-border);
+        color: var(--cta-button-text);
+    }
+
+        .cta-phone.secondary:hover {
+            color: var(--cta-button-text);
+        }
+
+/* RTL Support */
+[dir="rtl"] .cta-phone {
+    flex-direction: row-reverse;
+}
+
+/* Accessibility - Focus States */
+.cta-phone:focus {
+    outline: 3px solid var(--accessibility-focus);
+    outline-offset: 3px;
+}
+
+/* Footer */
+.modern-footer {
+    background: var(--footer-background);
+    color: var(--footer-text);
+    padding: 40px 0;
+    text-align: center;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.footer-link {
+    color: var(--footer-text);
+    text-decoration: none;
+    transition: color 0.3s;
+    font-size: 1.1rem;
+}
+
+    .footer-link:hover {
+        color: var(--footer-link-hover);
+        text-decoration: none;
+    }
+
+.footer-copyright {
+    margin: 0;
+}
+
+.footer-credit {
+    margin: 12px 0 0;
+    font-size: 0.9rem;
+}
+
+.footer-credit-link {
+    color: inherit;
+    text-decoration: underline;
+}
+
+    .footer-credit-link:hover {
+        color: var(--footer-link-hover);
+    }
+
+/* Social Media Icons */
+.social-media-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.social-media-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--footer-social-background);
+    color: var(--footer-text);
+    font-size: 1.2rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: 1px solid var(--footer-social-border);
+}
+
+    .social-media-icon:hover {
+        transform: translateY(-3px);
+        text-decoration: none;
+        color: var(--footer-text);
+        box-shadow: 0 5px 15px var(--footer-social-shadow);
+    }
+
+    .social-media-icon:focus {
+        outline: 3px solid var(--accessibility-focus);
+        outline-offset: 3px;
+    }
+
+    /* Platform-specific hover colors */
+    .social-media-icon.social-facebook:hover {
+        background: var(--social-brands-facebook);
+        border-color: var(--social-brands-facebook);
+    }
+
+    .social-media-icon.social-instagram:hover {
+        background: var(--social-brands-instagram);
+        border-color: var(--social-brands-instagram-border);
+    }
+
+    .social-media-icon.social-googlebusiness:hover,
+    .social-media-icon.social-google_business:hover {
+        background: var(--social-brands-google);
+        border-color: var(--social-brands-google);
+    }
+
+    .social-media-icon.social-twitter:hover,
+    .social-media-icon.social-x:hover {
+        background: var(--social-brands-x);
+        border-color: var(--social-brands-x-border);
+    }
+
+    .social-media-icon.social-linkedin:hover {
+        background: var(--social-brands-linkedin);
+        border-color: var(--social-brands-linkedin);
+    }
+
+    .social-media-icon.social-youtube:hover {
+        background: var(--social-brands-youtube);
+        border-color: var(--social-brands-youtube);
+    }
+
+    .social-media-icon.social-tiktok:hover {
+        background: var(--social-brands-tiktok);
+        border-color: var(--social-brands-tiktok-border);
+    }
+
+    .social-media-icon.social-whatsapp:hover {
+        background: var(--social-brands-whatsapp);
+        border-color: var(--social-brands-whatsapp);
+    }
+
+    .social-media-icon.social-telegram:hover {
+        background: var(--social-brands-telegram);
+        border-color: var(--social-brands-telegram);
+    }
+
+    .social-media-icon.social-pinterest:hover {
+        background: var(--social-brands-pinterest);
+        border-color: var(--social-brands-pinterest);
+    }
+
+    .social-media-icon.social-snapchat:hover {
+        background: var(--social-brands-snapchat);
+        border-color: var(--social-brands-snapchat);
+        color: var(--social-brands-snapchat-text);
+    }
+
+    .social-media-icon.social-threads:hover {
+        background: var(--social-brands-threads);
+        border-color: var(--social-brands-threads-border);
+    }
+
+/* Article Section */
+.article-section {
+    padding: 60px 0;
+    background: var(--content-background);
+    backdrop-filter: blur(10px);
+    margin: 20px 0;
+}
+
+.article-title {
+    text-align: center;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--content-title);
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 2px var(--content-shadow);
+}
+
+.article-subtitle {
+    text-align: center;
+    font-size: 1.2rem;
+    color: var(--content-steps-intro);
+    margin-bottom: 50px;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.article-item {
+    background: var(--content-step-background);
+    border-radius: 15px;
+    padding: 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px var(--content-step-shadow);
+    transition: all 0.3s ease;
+    border-right: 5px solid var(--content-heading);
+}
+
+    .article-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 40px var(--content-step-shadow-hover);
+    }
+
+    .article-item h3 {
+        color: var(--content-title);
+        font-size: 1.5rem;
+        font-weight: 600;
+        margin-bottom: 15px;
+        display: flex;
+        align-items: center;
+    }
+
+        .article-item h3 .number {
+            background: var(--content-step-number-background);
+            color: var(--content-step-number-text);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-left: 15px;
+            font-size: 1.2rem;
+        }
+
+    .article-item p {
+        color: var(--content-text);
+        font-size: 1.1rem;
+        text-align: justify;
+    }
+
+/* Breadcrumb */
+.breadcrumb {
+    background: var(--content-background);
+    padding: 15px 0;
+    margin-bottom: 30px;
+}
+
+    .breadcrumb a {
+        color: var(--content-heading);
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+/* Doreen Sasson Opera Singer Hero Styles */
+.hero {
+    position: relative;
+    min-height: 80vh;
+    overflow: hidden;
+    background-color: var(--palette-black);
+}
+
+.hero__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+.hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--hero-overlay);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hero__content {
+    position: relative;
+    z-index: 2;
+    color: var(--hero-text);
+    text-align: center;
+    padding: clamp(2rem,6vw,6rem) 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 80vh;
+}
+
+    .hero__content h1 {
+        font-size: clamp(2rem, 5vw, 4rem);
+        margin-bottom: 1rem;
+        font-weight: bold;
+    }
+
+    .hero__content p {
+        font-size: clamp(1rem, 2.5vw, 1.5rem);
+        opacity: 0.9;
+    }
+
+/* Custom unmute button */
+.hero__unmute-button {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 4;
+}
+
+.unmute-btn {
+    background: color-mix(in srgb, var(--hero-unmute) 25%, transparent);
+    border: 2px solid var(--hero-unmute);
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    color: var(--hero-text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px var(--hero-unmute-shadow);
+}
+
+    .unmute-btn:hover {
+        background: var(--hero-unmute);
+        transform: scale(1.1);
+        box-shadow: 0 6px 20px color-mix(in srgb, var(--hero-unmute) 25%, transparent);
+    }
+
+/* Loading indicator */
+.loading-indicator {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: var(--lightbox-background);
+    color: var(--lightbox-close);
+}
+
+/* ============================================
+   END SECTION STYLES
+   ============================================ */

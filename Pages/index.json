@@ -1,0 +1,83 @@
+{
+  "site": {
+    "pageName": "index",
+    "title": "Neon Beats & Electric Keys",
+    "description": "Injecting technicolor energy into your tracks with vibrant synths, punchy production, and playful, soulful melodies. Let's create something unforgettable!",
+    "companyName": "Maroun Music",
+    "dir": "ltr",
+    "phone": "0503312449",
+    "whatsapp": "972503312449",
+    "phoneInternational": "+972503312449"
+  },
+  "hero": {
+    "title": "Neon Beats & Electric Keys",
+    "subtitle": "Injecting technicolor energy into your tracks with vibrant synths, punchy production, and playful, soulful melodies. Let's create something unforgettable!",
+    "backgroundImage": "/crafts/heroes/music-lessons/hero-01.webp"
+  },
+  "services": {
+    "title": "Vibrant Sonic Playground",
+    "items": [
+      {
+        "title": "Neon Beat Production",
+        "description": "Crafting high-energy, candy-coated beats that pop with vibrant, multi-colored textures and infectious rhythms."
+      },
+      {
+        "icon": "<i class=\"fas fa-sparkling-keys\" aria-hidden=\"true\"></i>",
+        "title": "Prismatic Keyboard Layers",
+        "description": "Adding dazzling, soulful synth lines and bright, playful piano chords that bring a kaleidoscope of life to your tracks."
+      },
+      {
+        "icon": "<i class=\"fas fa-vivid-mixer\" aria-hidden=\"true\"></i>",
+        "title": "Technicolor Mixing & Mastering",
+        "description": "Polishing your sound to a high-gloss finish, ensuring every frequency shines with clarity, depth, and vivid punch."
+      },
+      {
+        "icon": "<i class=\"fas fa-groovy-jam\" aria-hidden=\"true\"></i>",
+        "title": "Creative Jam Sessions",
+        "description": "A collaborative, high-vibe space designed to spark imagination and turn your wildest musical ideas into colorful reality."
+      }
+    ]
+  },
+  "serviceAreas": {
+    "title": "Vibrant Sonic Services",
+    "items": [
+      {
+        "icon": "<i class=\"fas fa-rainbow-synth\" aria-hidden=\"true\"></i>",
+        "title": "Playful Music Production",
+        "description": "Turning your wildest musical dreams into bouncy, radio-ready bops with a dash of neon sonic magic."
+      },
+      {
+        "icon": "<i class=\"fas fa-sparkle-keys\" aria-hidden=\"true\"></i>",
+        "title": "Groovy Keys & Synths",
+        "description": "Adding sparkly, soulful, and electric-bright keyboard layers that bring instant joy and life to your tracks."
+      },
+      {
+        "icon": "<i class=\"fas fa-candy-mixer\" aria-hidden=\"true\"></i>",
+        "title": "Punchy Mixing & Mastering",
+        "description": "Making your sound pop! We polish your tracks until they shine with high-definition clarity and technicolor depth."
+      },
+      {
+        "icon": "<i class=\"fas fa-creative-wave\" aria-hidden=\"true\"></i>",
+        "title": "Creative Jam Sessions",
+        "description": "A collaborative, high-energy space where we experiment, write catchy melodies, and make music that feels as good as it sounds."
+      }
+    ]
+  },
+  "content": [
+    {
+      "type": "normal",
+      "title": "Crafting Sonic Masterpieces",
+      "text": "Elevate your sound with professional production, mixing, and mastering designed to cut through the noise. From raw ideas to radio-ready anthems, let's turn your vision into industry-standard audio. Expertly crafted for artists who demand clarity, impact, and soul. IncludeHeroImage: true",
+      "dir": "ltr",
+      "rtl": false
+    }
+  ],
+  "cta": {
+    "title": "Ready to Rock Your Tracks?",
+    "subtitle": "Call us at ( or send a message to kickstart your music production journey!",
+    "dir": "ltr"
+  },
+  "footer": {
+    "copyright": "Maroun 2026 All rights reserved."
+  }
+}

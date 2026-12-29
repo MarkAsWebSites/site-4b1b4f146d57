@@ -1,0 +1,670 @@
+{
+  "document": {
+    "type": "html",
+    "attributes": {
+      "lang": "he",
+      "dir": "rtl"
+    },
+    "head": {
+      "meta": [
+        {"charset": "UTF-8"},
+        {"name": "viewport", "content": "width=device-width, initial-scale=1.0"}
+      ],
+      "seo": {
+        "title": "{{site.title}}",
+        "description": "{{site.description}}",
+        "keywords": "{{site.keywords}}",
+        "author": "{{site.companyName}}",
+        "robots": "index, follow"
+      },
+      "openGraph": {
+        "title": "{{site.title}}",
+        "description": "{{site.description}}",
+        "image": "{{site.ogImage}}",
+        "url": "{{site.url}}",
+        "type": "website",
+        "locale": "he_IL"
+      },
+      "favicon": "{{site.favicon}}",
+      "stylesheets": [
+        {"href": "https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&display=swap", "preload": true},
+        {"href": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css", "preload": true},
+        {"href": "https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css"},
+        {"href": "css/colors.css?v=1.2"},
+        {"href": "css/accessibility.css?v=1.2"},
+        {"href": "css/styles.css?v=1.2"},
+        {"href": "css/navigation.css?v=1.3"},
+        {"href": "css/sections.css?v=1.2"},
+        {"href": "css/gallery.css?v=1.2"},
+        {"href": "css/responsive.css?v=1.2"},
+        {"href": "css/whatsapp-widget.css?v=1.3"},
+        {"href": "css/phone-buttons.css?v=1.2"}
+      ],
+      "scripts": [
+        {"content": "window.siteAnalytics = {{site.analytics}};", "inline": true}
+      ]
+    },
+    "body": {
+      "sections": [
+        {
+          "type": "navigation",
+          "id": "main-navigation",
+          "cssClass": "navbar navbar-expand-lg navbar-light modern-navbar",
+          "container": true,
+          "sticky": true,
+          "colors": {
+            "background": { "label": "Bar background", "type": "alpha", "default": "rgba(255, 255, 255, 0.92)" },
+            "shadow": { "label": "Bar shadow", "type": "alpha", "default": "rgba(17, 24, 39, 0.1)" },
+            "brand": { "label": "Company name", "default": "{{palette.accent}}" },
+            "brandShadow": { "label": "Company name shadow", "type": "alpha", "default": "rgba(0, 0, 0, 0.18)" },
+            "link": { "label": "Links", "default": "{{palette.text}}" },
+            "linkHover": { "label": "Link hover", "default": "{{palette.accent}}" },
+            "linkActive": { "label": "Current page link", "default": "{{palette.accent}}" },
+            "underline": { "label": "Link underline", "default": "{{palette.accent}}" },
+            "logoShadow": { "label": "Logo shadow", "type": "alpha", "default": "rgba(0, 0, 0, 0.3)" },
+            "hamburger": { "label": "Menu icon", "default": "{{palette.text}}" },
+            "hamburgerHover": { "label": "Menu icon hover", "default": "{{palette.accent}}" }
+          },
+          "config": {
+            "brand": {
+              "type": "link",
+              "cssClass": "navbar-brand",
+              "href": "#",
+              "content": "{{site.companyName}}",
+              "onClick": "gtag('event', 'click', {'event_category': 'navigation', 'event_label': 'logo'});"
+            },
+            "toggler": {
+              "type": "button",
+              "cssClass": "navbar-toggler",
+              "attributes": {
+                "data-toggle": "collapse",
+                "data-target": "#navbarNav",
+                "aria-controls": "navbarNav",
+                "aria-expanded": "false",
+                "aria-label": "Toggle navigation"
+              }
+            },
+            "menu": {
+              "type": "navMenu",
+              "cssClass": "navbar-nav ml-auto",
+              "containerId": "navbarNav",
+              "dataBinding": "navigation.items",
+              "itemTemplate": {
+                "type": "navItem",
+                "cssClass": "nav-item",
+                "link": {
+                  "type": "link",
+                  "cssClass": "nav-link {{#active}}active{{/active}}",
+                  "href": "{{href}}",
+                  "content": "{{text}}"
+                }
+              }
+            },
+            "logo": {
+              "type": "image",
+              "cssClass": "logo",
+              "src": "{{site.logo}}",
+              "alt": "{{site.companyName}} לוגו"
+            }
+          }
+        },
+        {
+          "type": "hero",
+          "id": "home",
+          "cssClass": "hero-section",
+          "container": true,
+          "colors": {
+            "background": { "label": "Background without an image", "type": "gradient", "default": "linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45))" },
+            "overlay": { "label": "Image overlay", "type": "alpha", "default": "rgba(0, 0, 0, 0.35)" },
+            "text": { "label": "Text", "default": "{{palette.textOnDark}}" },
+            "title": { "label": "Title", "default": "{{hero.text}}" },
+            "titleShadow": { "label": "Title shadow", "type": "alpha", "default": "rgba(0, 0, 0, 0.22)" },
+            "subtitle": { "label": "Subtitle", "default": "{{hero.text}}" },
+            "button": { "label": "Phone buttons", "default": "{{palette.accent}}" },
+            "buttonHover": { "label": "Phone button hover", "default": "{{palette.accentDark}}" },
+            "buttonText": { "label": "Phone button text", "default": "{{palette.textOnDark}}" },
+            "buttonBorder": { "label": "Second phone button border", "default": "{{hero.button}}" },
+            "buttonShadow": { "label": "Phone button shadow", "type": "alpha", "default": "rgba(0, 0, 0, 0.14)" },
+            "buttonShadowHover": { "label": "Phone button shadow on hover", "type": "alpha", "default": "rgba(0, 0, 0, 0.18)" },
+            "unmute": { "label": "Video sound button", "default": "{{palette.accent}}" },
+            "unmuteShadow": { "label": "Video sound button shadow", "type": "alpha", "default": "rgba(0, 0, 0, 0.3)" }
+          },
+          "config": {
+            "videoSource": {
+              "path": "{{hero.videoSource.path}}",
+              "withSound": "{{hero.videoSource.withSound}}"
+            },
+            "backgroundImage": "{{hero.backgroundImage}}",
+            "mobileImage": "{{hero.mobileImage}}",
+            "poster": "{{hero.poster}}",
+            "overlay": true,
+            "textAlign": "center",
+            "content": {
+              "title": {
+                "tag": "h1",
+                "cssClass": "hero-title",
+                "content": "{{hero.title}}",
+                "animation": "fadeInUp"
+              },
+              "subtitle": {
+                "tag": "p", 
+                "cssClass": "hero-subtitle",
+                "content": "{{hero.subtitle}}",
+                "animation": "fadeInUp",
+                "delay": "0.2s"
+              },
+              "ctas": [
+                {
+                  "type": "phoneButton",
+                  "cssClass": "hero-phone primary",
+                  "href": "tel:{{site.phoneInternational}}",
+                  "onClick": "trackPhoneClick('hero_phone_primary');",
+                  "icon": "fas fa-phone",
+                  "text": "{{site.phone}}",
+                  "animation": "fadeInUp",
+                  "delay": "0.4s",
+                  "isEnabled": true
+                },
+                {
+                  "type": "phoneButton",
+                  "cssClass": "hero-phone secondary",
+                  "href": "tel:{{site.secondaryPhoneInternational}}",
+                  "onClick": "trackPhoneClick('hero_phone_secondary');",
+                  "icon": "fas fa-mobile-alt",
+                  "text": "{{site.secondaryPhone}}",
+                  "animation": "fadeInUp",
+                  "delay": "0.6s",
+                  "isEnabled": true
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "services",
+          "id": "services",
+          "cssClass": "services-section",
+          "container": true,
+          "colors": {
+            "background": { "label": "Section background", "type": "alpha", "default": "{{palette.sectionBackground}}" },
+            "title": { "label": "Title", "default": "{{palette.accent}}" },
+            "cardBackground": { "label": "Card background", "default": "{{palette.surface}}" },
+            "cardBorder": { "label": "Card border", "default": "transparent" },
+            "cardBorderHover": { "label": "Card border on hover", "default": "{{services.title}}" },
+            "cardShadow": { "label": "Card shadow", "type": "alpha", "default": "rgba(0, 0, 0, 0.06)" },
+            "cardShadowHover": { "label": "Card shadow on hover", "type": "alpha", "default": "rgba(0, 0, 0, 0.14)" },
+            "cardTitle": { "label": "Card title", "default": "{{palette.text}}" },
+            "cardText": { "label": "Card text", "default": "{{palette.textSecondary}}" }
+          },
+          "config": {
+            "title": {
+              "tag": "h2",
+              "cssClass": "services-title fade-in",
+              "content": "{{services.title}}"
+            },
+            "layout": "cardGrid",
+            "gridClass": "row",
+            "dataBinding": "services.items",
+            "itemTemplate": {
+              "type": "serviceCard",
+              "columnClass": "col-md-4 mb-4",
+              "cardClass": "service-card fade-in",
+              "fields": {
+                "icon": {
+                  "tag": "div",
+                  "cssClass": "service-icon",
+                  "content": "{{icon}}"
+                },
+                "title": {
+                  "tag": "h3", 
+                  "cssClass": "service-title",
+                  "content": "{{title}}"
+                },
+                "description": {
+                  "tag": "p",
+                  "cssClass": "service-description", 
+                  "content": "{{description}}"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "serviceAreas",
+          "id": "service-areas", 
+          "cssClass": "services-section",
+          "style": "",
+          "container": true,
+          "stylesFrom": "services",
+          "colors": {
+            "background": { "label": "Section background", "type": "alpha", "default": "{{services.background}}" },
+            "title": { "label": "Title", "default": "{{services.title}}" },
+            "cardBackground": { "label": "Card background", "default": "{{services.cardBackground}}" },
+            "cardBorder": { "label": "Card border", "default": "{{services.cardBorder}}" },
+            "cardBorderHover": { "label": "Card border on hover", "default": "{{services.cardBorderHover}}" },
+            "cardShadow": { "label": "Card shadow", "type": "alpha", "default": "{{services.cardShadow}}" },
+            "cardShadowHover": { "label": "Card shadow on hover", "type": "alpha", "default": "{{services.cardShadowHover}}" },
+            "cardTitle": { "label": "Card title", "default": "{{services.cardTitle}}" },
+            "cardText": { "label": "Card text", "default": "{{services.cardText}}" }
+          },
+          "config": {
+            "title": {
+              "tag": "h2",
+              "cssClass": "services-title fade-in",
+              "content": "{{serviceAreas.title}}"
+            },
+            "layout": "cardGrid",
+            "gridClass": "row justify-content-center",
+            "dataBinding": "serviceAreas.items",
+            "itemTemplate": {
+              "type": "areaCard", 
+              "columnClass": "col-lg-5 col-md-6 mb-4",
+              "cardClass": "service-card fade-in",
+              "fields": {
+                "icon": {
+                  "tag": "div",
+                  "cssClass": "service-icon",
+                  "content": "{{icon}}"
+                },
+                "title": {
+                  "tag": "h3",
+                  "cssClass": "service-title", 
+                  "content": "{{title}}"
+                },
+                "description": {
+                  "tag": "p",
+                  "cssClass": "service-description",
+                  "content": "{{description}}"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "content",
+          "id": "main-content",
+          "cssClass": "container my-5",
+          "colors": {
+            "background": { "label": "Block background", "type": "alpha", "default": "{{palette.sectionBackground}}" },
+            "shadow": { "label": "Block shadow", "type": "alpha", "default": "rgba(0, 0, 0, 0.06)" },
+            "accent": { "label": "Block side bar", "type": "gradient", "default": "linear-gradient(45deg, {{palette.accent}}, {{palette.accentDark}})" },
+            "title": { "label": "Block title", "default": "{{content.text}}" },
+            "heading": { "label": "Sub-heading", "default": "{{palette.accent}}" },
+            "text": { "label": "Text", "default": "{{palette.text}}" },
+            "hoursBackground": { "label": "Opening hours box", "default": "{{palette.surface}}" },
+            "highlightBackground": { "label": "Highlighted block", "type": "gradient", "default": "linear-gradient(135deg, {{palette.accent}} 0%, {{palette.accentDark}} 100%)" },
+            "highlightText": { "label": "Highlighted block text", "default": "{{palette.textOnDark}}" },
+            "highlightAccent": { "label": "Highlighted block side bar", "type": "alpha", "default": "rgba(255, 255, 255, 0.3)" },
+            "stepsTitle": { "label": "Steps title", "default": "{{palette.primary}}" },
+            "stepsIntro": { "label": "Steps intro", "default": "{{palette.textMuted}}" },
+            "stepBackground": { "label": "Step card", "default": "{{palette.surface}}" },
+            "stepShadow": { "label": "Step card shadow", "type": "alpha", "default": "rgba(0, 0, 0, 0.06)" },
+            "stepShadowHover": { "label": "Step card shadow on hover", "type": "alpha", "default": "rgba(0, 0, 0, 0.1)" },
+            "stepNumberBackground": { "label": "Step number", "type": "gradient", "default": "linear-gradient(45deg, {{palette.accent}}, {{palette.accentDark}})" },
+            "stepNumberText": { "label": "Step number text", "default": "{{palette.textOnDark}}" },
+            "stepNumberShadow": { "label": "Step number shadow", "type": "alpha", "default": "rgba(0, 0, 0, 0.1)" },
+            "stepTitle": { "label": "Step title", "default": "{{palette.primary}}" },
+            "stepText": { "label": "Step text", "default": "{{palette.textSecondary}}" }
+          },
+          "config": {
+            "layout": "dynamicSections",
+            "dataBinding": "content",
+            "sectionTemplate": {
+              "baseClass": "content-section fade-in",
+              "conditionalClass": "{{#highlight}}highlight{{/highlight}}",
+              "renderingRules": [
+                {
+                  "condition": "{{type}} === 'hours'",
+                  "template": {
+                    "type": "hoursSection",
+                    "structure": {
+                      "title": {
+                        "tag": "h2",
+                        "style": "color: var(--content-title); font-size: 1.8rem; margin-bottom: 20px;",
+                        "content": "{{title}}"
+                      },
+                      "hoursBox": {
+                        "tag": "div",
+                        "style": "background: var(--content-hours-background); padding: 20px; border-radius: 10px; text-align: center;",
+                        "children": {
+                          "mainText": {
+                            "tag": "p",
+                            "style": "font-size: 1.3rem; margin-bottom: 10px;",
+                            "content": "<strong>{{mainText}}</strong>"
+                          },
+                          "details": {
+                            "tag": "div",
+                            "style": "margin-top: 15px;",
+                            "dataBinding": "details",
+                            "itemTemplate": "<strong>{{label}}:</strong> {{value}}<br>"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                {
+                  "condition": "{{type}} === 'highlight'",
+                  "template": {
+                    "type": "highlightSection",
+                    "structure": {
+                      "title": {
+                        "tag": "strong",
+                        "content": "{{title}}",
+                        "conditional": "{{title}}"
+                      },
+                      "text": {
+                        "tag": "p",
+                        "content": "{{text}}"
+                      }
+                    }
+                  }
+                },
+                {
+                  "condition": "default",
+                  "template": {
+                    "type": "textSection",
+                    "structure": {
+                      "title": {
+                        "tag": "h2",
+                        "style": "color: var(--content-title); font-size: 1.8rem; margin-bottom: 20px;",
+                        "content": "{{title}}",
+                        "conditional": "{{title}}"
+                      },
+                      "text": {
+                        "tag": "p",
+                        "content": "{{text}}"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        {
+          "type": "gallery",
+          "id": "gallery",
+          "cssClass": "gallery-section",
+          "container": true,
+          "colors": {
+            "background": { "label": "Section background", "type": "alpha", "default": "{{palette.sectionBackground}}" },
+            "title": { "label": "Title", "default": "{{palette.text}}" },
+            "subtitle": { "label": "Subtitle", "default": "{{palette.textMuted}}" },
+            "itemBackground": { "label": "Image frame", "default": "{{palette.surface}}" },
+            "itemShadow": { "label": "Image shadow", "type": "alpha", "default": "rgba(0, 0, 0, 0.14)" },
+            "itemShadowHover": { "label": "Image shadow on hover", "type": "alpha", "default": "rgba(0, 0, 0, 0.18)" },
+            "itemHoverTint": { "label": "Image hover tint", "type": "alpha", "default": "rgba(0, 0, 0, 0.08)" },
+            "loadingText": { "label": "Loading text", "default": "{{palette.text}}" },
+            "spinner": { "label": "Loading spinner", "default": "{{palette.accent}}" }
+          },
+          "config": {
+            "title": {
+              "tag": "h2",
+              "cssClass": "section-title",
+              "content": "{{gallery.title}}"
+            },
+            "subtitle": {
+              "tag": "p",
+              "cssClass": "gallery-subtitle",
+              "content": "{{gallery.subtitle}}"
+            },
+            "container": {
+              "id": "imageGallery",
+              "cssClass": "gallery-grid fade-in",
+              "style": "display: grid; opacity: 1; transform: translateY(0px); transition: 0.6s;"
+            }
+          }
+        },
+        {
+          "type": "cta",
+          "id": "contact",
+          "cssClass": "cta-section",
+          "container": true,
+          "colors": {
+            "background": { "label": "Background", "default": "{{palette.primaryDark}}" },
+            "text": { "label": "Text", "default": "{{palette.textOnDark}}" },
+            "title": { "label": "Title", "default": "{{palette.accent}}" },
+            "subtitle": { "label": "Subtitle", "default": "{{cta.text}}" },
+            "button": { "label": "Phone buttons", "default": "{{palette.accent}}" },
+            "buttonHover": { "label": "Phone button hover", "default": "{{palette.accentDark}}" },
+            "buttonText": { "label": "Phone button text", "default": "{{palette.textOnDark}}" },
+            "buttonBorder": { "label": "Second phone button border", "default": "{{cta.button}}" },
+            "buttonShadow": { "label": "Phone button shadow", "type": "alpha", "default": "rgba(0, 0, 0, 0.14)" },
+            "buttonShadowHover": { "label": "Phone button shadow on hover", "type": "alpha", "default": "rgba(0, 0, 0, 0.18)" }
+          },
+          "config": {
+            "title": {
+              "tag": "h2",
+              "cssClass": "cta-title",
+              "content": "{{cta.title}}"
+            },
+            "subtitle": {
+              "tag": "p",
+              "cssClass": "cta-subtitle",
+              "content": "{{cta.subtitle}}"
+            },
+            "ctas": [
+              {
+                "type": "phoneButton",
+                "cssClass": "cta-phone primary",
+                "href": "tel:{{site.phoneInternational}}",
+                "onClick": "trackPhoneClick('cta_phone_primary');",
+                "icon": "fas fa-phone",
+                "text": "{{site.phone}}",
+                "isEnabled": true
+              },
+              {
+                "type": "phoneButton",
+                "cssClass": "cta-phone secondary",
+                "href": "tel:{{site.secondaryPhoneInternational}}",
+                "onClick": "trackPhoneClick('cta_phone_secondary');",
+                "icon": "fas fa-mobile-alt",
+                "text": "{{site.secondaryPhone}}",
+                "isEnabled": true
+              }
+            ]
+          }
+        },
+        {
+          "type": "footer",
+          "id": "main-footer",
+          "cssClass": "modern-footer",
+          "container": true,
+          "colors": {
+            "background": { "label": "Background", "default": "{{palette.primaryDark}}" },
+            "text": { "label": "Text", "default": "{{palette.textOnDark}}" },
+            "linkHover": { "label": "Link hover", "default": "{{palette.accent}}" },
+            "socialBackground": { "label": "Social icon background", "type": "alpha", "default": "rgba(255, 255, 255, 0.1)" },
+            "socialBorder": { "label": "Social icon border", "type": "alpha", "default": "rgba(255, 255, 255, 0.2)" },
+            "socialShadow": { "label": "Social icon shadow", "type": "alpha", "default": "rgba(0, 0, 0, 0.3)" }
+          },
+          "config": {
+            "layout": "linksAndCopyright",
+            "links": {
+              "cssClass": "footer-content",
+              "dataBinding": "footer.links",
+              "itemTemplate": {
+                "type": "footerLink",
+                "tag": "a",
+                "cssClass": "footer-link", 
+                "href": "{{href}}",
+                "onClick": "{{onclick}}",
+                "content": {
+                  "icon": {
+                    "tag": "i",
+                    "cssClass": "{{icon}}"
+                  },
+                  "text": {
+                    "content": " {{text}}"
+                  }
+                }
+              }
+            },
+            "socialMedia": {
+              "cssClass": "social-media-links",
+              "dataBinding": "site.socialMedia"
+            },
+            "copyright": {
+              "tag": "p",
+              "content": "{{footer.copyright}}"
+            }
+          }
+        },
+        {
+          "type": "lightbox",
+          "id": "lightbox",
+          "cssClass": "lightbox",
+          "style": "display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; justify-content: center; align-items: center;",
+          "colors": {
+            "background": { "label": "Backdrop", "type": "alpha", "default": "rgba(0, 0, 0, 0.8)" },
+            "imageShadow": { "label": "Image shadow", "type": "alpha", "default": "rgba(0, 0, 0, 0.22)" },
+            "close": { "label": "Close button", "default": "{{palette.textOnDark}}" }
+          },
+          "config": {
+            "image": {
+              "id": "lightbox-img",
+              "tag": "img",
+              "style": "max-width: 90%; max-height: 90%; object-fit: contain;"
+            },
+            "closeButton": {
+              "cssClass": "lightbox-close",
+              "style": "position: absolute; top: 20px; right: 30px; font-size: 40px; cursor: pointer;",
+              "content": "×"
+            }
+          }
+        }
+      ],
+      "scripts": [
+        { "src": "https://code.jquery.com/jquery-3.3.1.slim.min.js" },
+        { "src": "https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" },
+        { "src": "https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" },
+        { "src": "https://cdn.jsdelivr.net/npm/sienna-accessibility@latest/dist/sienna-accessibility.umd.js" },
+        { "src": "javascript/analytics.js" },
+        { "src": "javascript/getImages.js" },
+        { "src": "javascript/video.js" },
+        { "src": "javascript/navigation.js" },
+        { "src": "javascript/scroll-animations.js" },
+        { "src": "javascript/whatsapp-widget.js" }
+      ]
+    }
+  },
+  "theme": {
+    "palette": {
+      "primary": { "label": "Primary (brand dark)", "default": "#1f2933" },
+      "primaryDark": { "label": "Primary darker", "default": "#111827" },
+      "accent": { "label": "Accent", "default": "#f97316" },
+      "accentDark": { "label": "Accent darker", "default": "#ea580c" },
+      "pageBackground": { "label": "Page background", "default": "#ffffff" },
+      "sectionBackground": { "label": "Section areas", "type": "alpha", "default": "rgba(249, 250, 251, 0.96)" },
+      "surface": { "label": "Cards and panels", "default": "#f9fafb" },
+      "text": { "label": "Text", "default": "#111827" },
+      "textSecondary": { "label": "Secondary text", "default": "#374151" },
+      "textMuted": { "label": "Muted text", "default": "#6b7280" },
+      "textOnDark": { "label": "Text on dark backgrounds", "default": "#ffffff" },
+      "border": { "label": "Borders", "default": "#e5e7eb" },
+      "black": { "label": "Black", "default": "#000000" }
+    },
+    "shared": {
+      "accessibility": {
+        "focus": { "label": "Keyboard focus ring", "default": "{{palette.accent}}" },
+        "focusOutline": { "label": "Skip link focus ring", "default": "{{palette.primaryDark}}" },
+        "skipLinkText": { "label": "Skip link text", "default": "{{palette.textOnDark}}" },
+        "skipLinkShadow": { "label": "Skip link shadow", "type": "alpha", "default": "rgba(0, 0, 0, 0.18)" },
+        "highContrastBackground": { "label": "High contrast background", "default": "#000000" },
+        "highContrastText": { "label": "High contrast text", "default": "#ffffff" },
+        "highContrastBorder": { "label": "High contrast border", "default": "#ffffff" }
+      },
+      "whatsapp": {
+        "button": { "label": "Button", "default": "#25d366" },
+        "buttonHover": { "label": "Button hover", "default": "#128c7e" },
+        "text": { "label": "Icon", "default": "#ffffff" },
+        "shadow": { "label": "Shadow", "type": "alpha", "default": "rgba(0, 0, 0, 0.3)" },
+        "shadowHover": { "label": "Shadow on hover", "type": "alpha", "default": "rgba(0, 0, 0, 0.4)" },
+        "pulse": { "label": "Pulse", "type": "alpha", "default": "rgba(37, 211, 102, 0.4)" },
+        "pulseStrong": { "label": "Pulse peak", "type": "alpha", "default": "rgba(37, 211, 102, 0.6)" }
+      },
+      "socialBrands": {
+        "facebook": { "label": "Facebook", "default": "#1877f2" },
+        "instagram": { "label": "Instagram", "type": "gradient", "default": "linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)" },
+        "instagramBorder": { "label": "Instagram border", "default": "#e6683c" },
+        "google": { "label": "Google Business", "default": "#4285f4" },
+        "x": { "label": "X", "default": "#000000" },
+        "xBorder": { "label": "X border", "default": "#333333" },
+        "linkedin": { "label": "LinkedIn", "default": "#0a66c2" },
+        "youtube": { "label": "YouTube", "default": "#ff0000" },
+        "tiktok": { "label": "TikTok", "default": "#000000" },
+        "tiktokBorder": { "label": "TikTok border", "default": "#69c9d0" },
+        "whatsapp": { "label": "WhatsApp", "default": "#25d366" },
+        "telegram": { "label": "Telegram", "default": "#0088cc" },
+        "pinterest": { "label": "Pinterest", "default": "#bd081c" },
+        "snapchat": { "label": "Snapchat", "default": "#fffc00" },
+        "snapchatText": { "label": "Snapchat icon", "default": "#000000" },
+        "threads": { "label": "Threads", "default": "#000000" },
+        "threadsBorder": { "label": "Threads border", "default": "#333333" }
+      }
+    }
+  },
+  "renderingRules": {
+    "containerWrapper": {
+      "enabled": true,
+      "cssClass": "container"
+    },
+    "responsiveGrid": {
+      "enabled": true,
+      "framework": "bootstrap4"
+    },
+    "dataBinding": {
+      "syntax": "mustache",
+      "fallbackBehavior": "hide"
+    },
+    "seoOptimization": {
+      "enabled": true,
+      "structuredData": true,
+      "metaTags": true
+    },
+    "animations": {
+      "enabled": true,
+      "defaultDuration": "0.8s",
+      "defaultEasing": "ease-out"
+    }
+  },
+  "sectionTypes": {
+    "navigation": {
+      "description": "Main site navigation with brand, menu, and logo",
+      "requiredData": ["navigation", "site.companyName"],
+      "features": ["responsive", "sticky", "analytics"]
+    },
+    "hero": {
+      "description": "Hero section with title, subtitle, and multiple CTAs",
+      "requiredData": ["hero.title", "hero.subtitle", "site.phone", "site.phoneInternational", "site.secondaryPhone", "site.secondaryPhoneInternational"],
+      "features": ["backgroundImage", "animations", "phoneTracking", "multipleButtons"]
+    },
+    "services": {
+      "description": "Services showcase with cards grid",
+      "requiredData": ["services.title", "services.items"],
+      "features": ["cardGrid", "animations", "responsive"]
+    },
+    "serviceAreas": {
+      "description": "Service areas with location-based cards",
+      "requiredData": ["serviceAreas.title", "serviceAreas.items"],
+      "features": ["cardGrid", "customBackground", "responsive"]
+    },
+    "content": {
+      "description": "Dynamic content sections with multiple layouts",
+      "requiredData": ["content"],
+      "features": ["conditionalRendering", "multipleLayouts", "animations"]
+    },
+    "cta": {
+      "description": "Call-to-action section with contact info",
+      "requiredData": ["cta.title", "cta.subtitle", "site.phone", "site.phoneInternational", "site.secondaryPhone", "site.secondaryPhoneInternational"],
+      "features": ["phoneTracking", "prominentDesign", "multipleButtons"]
+    },
+    "footer": {
+      "description": "Site footer with links, social media icons, and copyright",
+      "requiredData": ["footer.links", "footer.copyright"],
+      "optionalData": ["site.socialMedia"],
+      "features": ["linkGeneration", "socialMediaIcons", "responsive"]
+    }
+  }
+}

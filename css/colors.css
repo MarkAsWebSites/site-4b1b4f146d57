@@ -1,0 +1,204 @@
+﻿/* ============================================
+   COLOR PALETTE & VARIABLES
+   Theme: Coastal Calm
+   Generated theme: Coastal Calm
+   Auto-generated from design/colors.json and skeleton-v2.json
+   ============================================ */
+
+:root {
+    /* Palette */
+    --palette-primary: #163e48;
+    --palette-primary-dark: #0e2a32;
+    --palette-accent: #0f6e7a;
+    --palette-accent-dark: #0b5560;
+    --palette-page-background: #ffffff;
+    --palette-section-background: rgba(249, 250, 251, 0.96);
+    --palette-surface: #f9fafb;
+    --palette-text: #111827;
+    --palette-text-secondary: #374151;
+    --palette-text-muted: #6b7280;
+    --palette-text-on-dark: #ffffff;
+    --palette-border: #e5e7eb;
+    --palette-black: #000000;
+
+    /* Navigation section (#main-navigation) */
+    --navigation-background: rgba(255, 255, 255, 0.92);
+    --navigation-shadow: rgba(17, 24, 39, 0.1);
+    --navigation-brand: var(--palette-accent);
+    --navigation-brand-shadow: rgba(0, 0, 0, 0.18);
+    --navigation-link: var(--palette-text);
+    --navigation-link-hover: var(--palette-accent);
+    --navigation-link-active: var(--palette-accent);
+    --navigation-underline: var(--palette-accent);
+    --navigation-logo-shadow: rgba(0, 0, 0, 0.3);
+    --navigation-hamburger: var(--palette-text);
+    --navigation-hamburger-hover: var(--palette-accent);
+
+    /* Hero section (#home) */
+    --hero-background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45));
+    --hero-overlay: rgba(14, 42, 50, 0.55);
+    --hero-text: var(--palette-text-on-dark);
+    --hero-title: var(--hero-text);
+    --hero-title-shadow: rgba(0, 0, 0, 0.22);
+    --hero-subtitle: var(--hero-text);
+    --hero-button: var(--palette-accent);
+    --hero-button-hover: var(--palette-accent-dark);
+    --hero-button-text: var(--palette-text-on-dark);
+    --hero-button-border: var(--hero-button);
+    --hero-button-shadow: rgba(0, 0, 0, 0.14);
+    --hero-button-shadow-hover: rgba(0, 0, 0, 0.18);
+    --hero-unmute: var(--palette-accent);
+    --hero-unmute-shadow: rgba(0, 0, 0, 0.3);
+
+    /* Services section (#services) */
+    --services-background: var(--palette-section-background);
+    --services-title: var(--palette-accent);
+    --services-card-background: var(--palette-surface);
+    --services-card-border: transparent;
+    --services-card-border-hover: var(--services-title);
+    --services-card-shadow: rgba(0, 0, 0, 0.06);
+    --services-card-shadow-hover: rgba(0, 0, 0, 0.14);
+    --services-card-title: var(--palette-text);
+    --services-card-text: var(--palette-text-secondary);
+
+    /* Service Areas section (#service-areas) */
+    --service-areas-background: var(--services-background);
+    --service-areas-title: var(--services-title);
+    --service-areas-card-background: var(--services-card-background);
+    --service-areas-card-border: var(--services-card-border);
+    --service-areas-card-border-hover: var(--services-card-border-hover);
+    --service-areas-card-shadow: var(--services-card-shadow);
+    --service-areas-card-shadow-hover: var(--services-card-shadow-hover);
+    --service-areas-card-title: var(--services-card-title);
+    --service-areas-card-text: var(--services-card-text);
+
+    /* Content section (#main-content) */
+    --content-background: var(--palette-section-background);
+    --content-shadow: rgba(0, 0, 0, 0.06);
+    --content-accent: linear-gradient(45deg, var(--palette-accent), var(--palette-accent-dark));
+    --content-title: var(--content-text);
+    --content-heading: var(--palette-accent);
+    --content-text: var(--palette-text);
+    --content-hours-background: var(--palette-surface);
+    --content-highlight-background: linear-gradient(135deg, var(--palette-accent) 0%, var(--palette-accent-dark) 100%);
+    --content-highlight-text: var(--palette-text-on-dark);
+    --content-highlight-accent: rgba(255, 255, 255, 0.3);
+    --content-steps-title: var(--palette-primary);
+    --content-steps-intro: var(--palette-text-muted);
+    --content-step-background: var(--palette-surface);
+    --content-step-shadow: rgba(0, 0, 0, 0.06);
+    --content-step-shadow-hover: rgba(0, 0, 0, 0.1);
+    --content-step-number-background: linear-gradient(45deg, var(--palette-accent), var(--palette-accent-dark));
+    --content-step-number-text: var(--palette-text-on-dark);
+    --content-step-number-shadow: rgba(0, 0, 0, 0.1);
+    --content-step-title: var(--palette-primary);
+    --content-step-text: var(--palette-text-secondary);
+
+    /* Gallery section (#gallery) */
+    --gallery-background: var(--palette-section-background);
+    --gallery-title: var(--palette-text);
+    --gallery-subtitle: var(--palette-text-muted);
+    --gallery-item-background: var(--palette-surface);
+    --gallery-item-shadow: rgba(0, 0, 0, 0.14);
+    --gallery-item-shadow-hover: rgba(0, 0, 0, 0.18);
+    --gallery-item-hover-tint: rgba(0, 0, 0, 0.08);
+    --gallery-loading-text: var(--palette-text);
+    --gallery-spinner: var(--palette-accent);
+
+    /* Cta section (#contact) */
+    --cta-background: var(--palette-primary-dark);
+    --cta-text: var(--palette-text-on-dark);
+    --cta-title: #f0a090;
+    --cta-subtitle: var(--cta-text);
+    --cta-button: var(--palette-accent);
+    --cta-button-hover: var(--palette-accent-dark);
+    --cta-button-text: var(--palette-text-on-dark);
+    --cta-button-border: var(--cta-button);
+    --cta-button-shadow: rgba(0, 0, 0, 0.14);
+    --cta-button-shadow-hover: rgba(0, 0, 0, 0.18);
+
+    /* Footer section (#main-footer) */
+    --footer-background: var(--palette-primary-dark);
+    --footer-text: var(--palette-text-on-dark);
+    --footer-link-hover: #f0a090;
+    --footer-social-background: rgba(255, 255, 255, 0.1);
+    --footer-social-border: rgba(255, 255, 255, 0.2);
+    --footer-social-shadow: rgba(0, 0, 0, 0.3);
+
+    /* Lightbox section (#lightbox) */
+    --lightbox-background: rgba(0, 0, 0, 0.8);
+    --lightbox-image-shadow: rgba(0, 0, 0, 0.22);
+    --lightbox-close: var(--palette-text-on-dark);
+
+    /* Accessibility (shared) */
+    --accessibility-focus: var(--palette-accent);
+    --accessibility-focus-outline: var(--palette-primary-dark);
+    --accessibility-skip-link-text: var(--palette-text-on-dark);
+    --accessibility-skip-link-shadow: rgba(0, 0, 0, 0.18);
+    --accessibility-high-contrast-background: #000000;
+    --accessibility-high-contrast-text: #ffffff;
+    --accessibility-high-contrast-border: #ffffff;
+
+    /* Whatsapp (shared) */
+    --whatsapp-button: #25d366;
+    --whatsapp-button-hover: #128c7e;
+    --whatsapp-text: #ffffff;
+    --whatsapp-shadow: rgba(0, 0, 0, 0.3);
+    --whatsapp-shadow-hover: rgba(0, 0, 0, 0.4);
+    --whatsapp-pulse: rgba(37, 211, 102, 0.4);
+    --whatsapp-pulse-strong: rgba(37, 211, 102, 0.6);
+
+    /* Social Brands (shared) */
+    --social-brands-facebook: #1877f2;
+    --social-brands-instagram: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    --social-brands-instagram-border: #e6683c;
+    --social-brands-google: #4285f4;
+    --social-brands-x: #000000;
+    --social-brands-x-border: #333333;
+    --social-brands-linkedin: #0a66c2;
+    --social-brands-youtube: #ff0000;
+    --social-brands-tiktok: #000000;
+    --social-brands-tiktok-border: #69c9d0;
+    --social-brands-whatsapp: #25d366;
+    --social-brands-telegram: #0088cc;
+    --social-brands-pinterest: #bd081c;
+    --social-brands-snapchat: #fffc00;
+    --social-brands-snapchat-text: #000000;
+    --social-brands-threads: #000000;
+    --social-brands-threads-border: #333333;
+
+}
+
+/* Service Areas section (#service-areas) uses the services styles with its own colors */
+#service-areas {
+    --services-background: var(--service-areas-background);
+    --services-title: var(--service-areas-title);
+    --services-card-background: var(--service-areas-card-background);
+    --services-card-border: var(--service-areas-card-border);
+    --services-card-border-hover: var(--service-areas-card-border-hover);
+    --services-card-shadow: var(--service-areas-card-shadow);
+    --services-card-shadow-hover: var(--service-areas-card-shadow-hover);
+    --services-card-title: var(--service-areas-card-title);
+    --services-card-text: var(--service-areas-card-text);
+}
+
+/* ============================================
+   UTILITY CLASSES
+   Use these classes to apply colors directly
+   ============================================ */
+
+.text-primary { color: var(--palette-text); }
+.text-secondary { color: var(--palette-text-secondary); }
+.text-muted { color: var(--palette-text-muted); }
+.text-white { color: var(--palette-text-on-dark); }
+
+.bg-primary { background: var(--palette-page-background); }
+.bg-secondary { background: var(--palette-surface); }
+.bg-dark { background: var(--palette-black); }
+
+.border-primary { border-color: var(--palette-border); }
+.border-blue { border-color: var(--palette-accent); }
+
+/* ============================================
+   END COLOR PALETTE
+   ============================================ */
